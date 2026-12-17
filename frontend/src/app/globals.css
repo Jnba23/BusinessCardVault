@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --font-warm: var(--font-warm);
+}
+
+/* Warm indie studio drafting desk surface */
+.bg-studio-desk {
+  background-color: #f4f1ea;
+  background-image:
+    radial-gradient(at 8% 4%, rgba(255, 138, 91, 0.11) 0px, transparent 42%),
+    radial-gradient(at 92% 8%, rgba(56, 189, 248, 0.08) 0px, transparent 38%),
+    radial-gradient(rgba(20, 20, 19, 0.085) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+
+/* Subtle architectural grid for tech_modern business cards */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle organic dot texture for warm_local cards */
+.bg-warm-dots {
+  background-image: radial-gradient(rgba(120, 113, 108, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Subtle diagonal glossy sheen sweep on card hover */
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .card-sheen::after {
+  transform: translateX(120%);
+}
+
+/* Modern modal dialog scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(20, 20, 19, 0.45);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open].dialog-pop {
+  animation: studio-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog[open].drawer-slide {
+  animation: studio-slide 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes studio-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes studio-slide {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
