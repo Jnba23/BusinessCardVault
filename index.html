@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>Business Card Vault</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Business Card Vault home">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>card<span class="brand-light">vault</span></span>
+        </a>
+        <span class="privacy-note"><span aria-hidden="true">●</span> Private, on this device</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR PROFESSIONAL NETWORK</p>
+        <div class="intro-row">
+          <div>
+            <h1 id="page-title">People worth<br class="mobile-break"> remembering.</h1>
+            <p class="intro-copy">A thoughtful home for the people you meet along the way.</p>
+          </div>
+          <button class="button button-primary add-button" id="add-contact" type="button">
+            <span aria-hidden="true">＋</span> Add a contact
+          </button>
+        </div>
+      </section>
+
+      <section class="vault" aria-labelledby="vault-title">
+        <div class="vault-heading">
+          <div>
+            <h2 id="vault-title">Your collection <span class="count" id="contact-count">0</span></h2>
+            <p class="section-copy">The details that make a connection count.</p>
+          </div>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Search contacts</span>
+          <input id="search" type="search" placeholder="Search names, companies, notes..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+        <div class="contact-grid" id="contact-list" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Good connections deserve to be remembered.</span>
+        <span>Made for keeping in touch <span aria-hidden="true">↗</span></span>
+      </footer>
+    </main>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">
+      <form id="contact-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">ADD TO YOUR VAULT</p>
+            <h2 id="dialog-title">A new connection</h2>
+          </div>
+          <button class="icon-button close-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field field-wide">Full name <span aria-hidden="true">*</span>
+            <input name="name" required maxlength="100" autocomplete="name" placeholder="e.g. Alex Morgan">
+          </label>
+          <label class="field">Role
+            <input name="role" maxlength="100" autocomplete="organization-title" placeholder="Product designer">
+          </label>
+          <label class="field">Company
+            <input name="company" maxlength="100" autocomplete="organization" placeholder="Studio North">
+          </label>
+          <label class="field">Email
+            <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="alex@example.com">
+          </label>
+          <label class="field">Phone
+            <input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+1 (555) 000-0000">
+          </label>
+          <label class="field">Website
+            <input name="website" type="url" maxlength="500" placeholder="https://example.com">
+          </label>
+          <label class="field">LinkedIn
+            <input name="linkedin" type="url" maxlength="500" placeholder="https://linkedin.com/in/...">
+          </label>
+          <label class="field">Instagram
+            <input name="instagram" type="url" maxlength="500" placeholder="https://instagram.com/...">
+          </label>
+          <label class="field">Other social
+            <input name="social" type="url" maxlength="500" placeholder="https://...">
+          </label>
+          <label class="field field-wide">A note to remember
+            <textarea name="notes" rows="3" maxlength="1000" placeholder="Where you met, what you talked about, or a detail to follow up on..."></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" id="cancel-form" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save contact <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
