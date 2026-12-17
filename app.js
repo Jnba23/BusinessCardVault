@@ -52,7 +52,11 @@ function appendLink(container, label, value, protocol) {
   const link = document.createElement('a');
   link.textContent = label;
   if (protocol) {
-    link.href = `${protocol}:${value}`;
+    const encodedValue = encodeURIComponent(value);
+    const destination = protocol === 'mailto'
+      ? encodedValue.replace(/%40/gi, '@')
+      : encodedValue.replace(/%2B/gi, '+');
+    link.href = `${protocol}:${destination}`;
   } else {
     const address = safeWebAddress(value);
     if (!address) {
